@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CCAR-F practice exam</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, exam-room clinical; feedback is direct, never cute.
+   IDEA: a Pearson-style test console plus the answer sheet you get back afterwards.
+   PICTURE: the question itself on start; the score slip with domain bars on results.
+   COLOUR and TYPE: white and ink #101418, one warm-yellow slab for the score only; Manrope throughout.
+   LAYOUT: sticky exam bar, one calm reading column for questions, a wider report grid for results. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#eef1f4);--mute:light-dark(#5b6672,#9aa5b1);
+--line:light-dark(#e1e5ea,#27313b);--card:light-dark(#f5f7f9,#161e26);--y:#ffd84a;
+--ok:light-dark(#1d7349,#63d59c);--okbg:light-dark(#e9f6ef,#11281d);--bad:light-dark(#b3261e,#ff8f86);--badbg:light-dark(#fdeceb,#2d1614);
+--hint:light-dark(#7a5200,#ffd84a);--hintbg:light-dark(#fff8da,#272210)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+button,textarea{font:inherit;color:inherit}
+code{font:600 .92em/1.3 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--card);border:1px solid var(--line);border-radius:5px;padding:1px 5px;overflow-wrap:anywhere}
+h1,h2,h3{line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,46px);font-weight:800;letter-spacing:-.02em}
+h2{font-size:22px;font-weight:700}
+h3{font-size:17px;font-weight:700}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.col{max-width:820px;margin:0 auto}.wide{max-width:1160px;margin:0 auto}
+.mute{color:var(--mute)}.small{font-size:14px}
+#bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+#bar .in{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:10px max(5vw,16px);max-width:1260px;margin:0 auto}
+#bar .ttl{font-weight:800;margin-right:auto}
+#clock{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+#clock.over{color:var(--bad)}
+.prog{height:4px;background:var(--line)}.prog i{display:block;height:100%;background:var(--ink);transition:width .3s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);font-weight:700;cursor:pointer;white-space:nowrap}
+.btn:hover{border-color:var(--ink)}
+.btn.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn[disabled]{opacity:.4;cursor:not-allowed}
+.btn.sm{min-height:36px;padding:0 12px;font-size:14px}
+:focus-visible{outline:3px solid #3b82f6;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.scen{background:var(--card);border-radius:12px;padding:14px 18px;margin-bottom:22px}
+.scen summary{cursor:pointer;font-weight:700}
+.scen p{margin:8px 0 0;color:var(--mute)}
+.qn{font-weight:700;color:var(--mute);font-size:14px;margin-bottom:8px}
+.stem{font-size:19px;font-weight:600;line-height:1.5;margin:0 0 6px}
+.need{display:inline-block;font-weight:700;font-size:14px;background:var(--ink);color:var(--bg);border-radius:6px;padding:2px 10px;margin:6px 0 4px}
+.opts{display:grid;gap:10px;margin:16px 0}
+.opt{display:grid;grid-template-columns:34px minmax(0,1fr);gap:4px 12px;align-items:start;text-align:left;width:100%;padding:13px 16px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);cursor:pointer;min-height:44px}
+.opt:hover:not([disabled]){border-color:var(--mute)}
+.opt .l{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-weight:800;font-size:14px}
+.opt .tx{padding-top:3px}
+.opt.sel{border-color:var(--ink);background:var(--card)}.opt.sel .l{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}.opt.ok .l{background:var(--ok);color:var(--bg);border-color:var(--ok)}
+.opt.bad{border-color:var(--bad);background:var(--badbg)}.opt.bad .l{background:var(--bad);color:var(--bg);border-color:var(--bad)}
+.opt[disabled]{cursor:default}
+.opt .why{grid-column:2;font-size:14px;color:var(--mute)}
+.opt .tag{font-size:12px;font-weight:800;margin-left:6px;white-space:nowrap}
+.hintbox{background:var(--hintbg);color:var(--hint);border-radius:12px;padding:12px 16px;font-weight:600;margin:4px 0 14px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0 18px}
+.seg{display:inline-flex;border:1.5px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{border:0;background:var(--bg);min-height:40px;padding:0 14px;font-weight:700;font-size:14px;cursor:pointer}
+.seg button+button{border-left:1.5px solid var(--line)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+textarea{width:100%;min-height:120px;font-size:16px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);resize:vertical}
+textarea:focus{border-color:var(--ink);outline:none}
+.rbox{margin:6px 0 16px}.rbox label{display:block;font-weight:700;margin-bottom:6px}
+.fb{border-radius:14px;padding:18px 20px;margin:6px 0 18px}
+.fb.ok{background:var(--okbg)}.fb.bad{background:var(--badbg)}
+.fb .v{font-size:20px;font-weight:800;margin-bottom:4px}
+.fb.ok .v{color:var(--ok)}.fb.bad .v{color:var(--bad)}
+.fb p{margin:8px 0 0}
+.meta{font-size:14px;color:var(--mute);margin-top:10px}
+.grade{background:var(--card);border-radius:14px;padding:16px 20px;margin:0 0 18px}
+.grade ul{margin:8px 0 0;padding-left:0;list-style:none}
+.grade li{display:flex;gap:10px;align-items:flex-start;padding:4px 0}
+.grade li b{flex:none;width:20px}
+.navq{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding-top:18px;margin-top:10px}
+#nav{position:fixed;inset:0;z-index:20;background:rgb(0 0 0/.45);display:none}
+#nav.on{display:block}
+#nav .pane{position:absolute;right:0;top:0;bottom:0;width:min(420px,100%);background:var(--bg);overflow:auto;padding:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px;margin:8px 0 16px}
+.dot{position:relative;min-height:44px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);font-weight:700;cursor:pointer;font-size:14px}
+.dot.cur{border-color:var(--ink);border-width:2.5px}
+.dot.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
+.dot.bad{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+.dot.fl::after{content:"";position:absolute;top:4px;right:4px;width:7px;height:7px;border-radius:50%;background:var(--hint)}
+.dot.hn::before{content:"";position:absolute;bottom:4px;right:4px;width:7px;height:2px;background:var(--hint)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mute)}
+#modal{position:fixed;inset:0;z-index:30;background:rgb(0 0 0/.5);display:none;place-items:center;padding:16px}
+#modal.on{display:grid}
+#modal .box{background:var(--bg);border-radius:16px;padding:24px;max-width:480px;width:100%}
+#modal textarea{min-height:200px;font-size:13px;margin:10px 0}
+/* start */
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:22px 0}
+.facts div{background:var(--bg);padding:14px 16px}.facts b{display:block;font-size:24px;font-weight:800}.facts span{font-size:14px;color:var(--mute)}
+.stack{display:flex;height:40px;border-radius:10px;overflow:hidden;margin:10px 0 8px}
+.stack i{display:grid;place-items:center;font-style:normal;font-weight:800;font-size:13px;color:#101418}
+.dl{display:grid;gap:6px;font-size:14px}
+.dl div{display:flex;gap:10px;align-items:center}.dl i{flex:none;width:12px;height:12px;border-radius:3px}
+.rules{margin:16px 0 0;padding-left:20px}.rules li{margin:4px 0}
+.sheet{background:var(--card);border-radius:16px;padding:22px}
+.hist{display:grid;gap:8px;margin-top:10px}
+.hist div{display:grid;grid-template-columns:minmax(0,1fr) 70px;gap:10px;align-items:center;font-size:14px}
+/* results */
+.res{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(20px,3vw,40px);align-items:stretch}
+.slab{background:var(--y);color:#101418;border-radius:18px;padding:26px 28px;display:flex;flex-direction:column;justify-content:space-between;gap:18px}
+.slab .big{font-size:clamp(64px,11vw,112px);font-weight:800;line-height:.95;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.slab .big small{font-size:.28em;font-weight:700;letter-spacing:0}
+.pf{display:inline-block;font-weight:800;border-radius:8px;padding:4px 12px;background:#101418;color:var(--y)}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.kpis div{background:var(--bg);padding:16px}.kpis b{display:block;font-size:26px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}.kpis span{font-size:13px;color:var(--mute)}
+.sec{margin-top:clamp(28px,4vw,48px)}
+.sec>h2{margin-bottom:6px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
+.bars{display:grid;gap:12px;margin-top:12px}
+.bar .top{display:flex;justify-content:space-between;gap:10px;font-size:14px;font-weight:600}
+.bar .top span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar .tr{position:relative;height:12px;background:var(--card);border-radius:6px;margin-top:5px}
+.bar .tr i{display:block;height:100%;border-radius:6px;background:var(--ok)}
+.bar .tr i.lo{background:var(--bad)}
+.bar .tr em{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink);left:69%}
+.cm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.cm div{border-radius:12px;padding:14px;background:var(--card)}
+.cm b{font-size:28px;font-weight:800;display:block}.cm span{font-size:14px;color:var(--mute)}
+.cm .warn{background:var(--badbg)}.cm .warn b{color:var(--bad)}
+.list{margin:12px 0 0;padding:0;list-style:none}
+.list li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.list li span:last-child{white-space:nowrap;font-weight:700;font-variant-numeric:tabular-nums}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.chip{min-height:36px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);font-weight:700;font-size:14px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.rv{border:1px solid var(--line);border-radius:14px;margin-bottom:10px;background:var(--bg)}
+.rv summary{cursor:pointer;padding:14px 16px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:15px}
+.rv summary .s{flex:1 1 260px;color:var(--mute)}
+.rv .body{padding:0 16px 16px}
+.pill{font-size:12px;font-weight:800;border-radius:6px;padding:2px 8px;background:var(--card);white-space:nowrap}
+.pill.ok{background:var(--okbg);color:var(--ok)}.pill.bad{background:var(--badbg);color:var(--bad)}.pill.h{background:var(--hintbg);color:var(--hint)}
+.note{font-size:13px;color:var(--mute);margin-top:10px}
+@media(max-width:820px){.hero,.res,.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.stem{font-size:17px}#bar .ttl{display:none}.navq .btn{flex:1}}
+@media(prefers-reduced-motion:reduce){.prog i{transition:none}}
+</style>
+</head>
+<body>
+<header id="bar"></header>
+<main id="app"></main>
+<div id="nav" aria-hidden="true"></div>
+<div id="modal" role="dialog" aria-modal="true"></div>
+<script src="questions.js"></script>
+<script>
+{
+const QS=window.QS,SC=window.SC,DOM=window.DOM,TASK=window.TASK;
+const QM=Object.fromEntries(QS.map(q=>[q.id,q]));
+const DC={1:"#7cc4ff",2:"#ffd84a",3:"#9be7b5",4:"#ffb38a",5:"#c9b6ff"};
+const KEY="ccarf-mock-v1",PASS=720,FULL_MS=120*60000;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmt=s=>esc(s).replace(/`([^`]+)`/g,"<code>$1</code>");
+const L=p=>String.fromCharCode(65+p);
+const pct=(c,n)=>n?Math.round(100*c/n):0;
+const scaled=(c,n)=>n?Math.round(100+900*c/n):100;
+const mmss=ms=>{const t=Math.max(0,Math.round(ms/1000)),h=Math.floor(t/3600),m=Math.floor(t%3600/60),s=t%60;return (h?h+":"+String(m).padStart(2,"0"):m)+":"+String(s).padStart(2,"0")};
+const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const same=(a,b)=>a.length===b.length&&a.every(x=>b.includes(x));
+
+let S=null,H=[],view="start",filter="all",dref=null,sampleFn=null,syncT=null,writing=false,again=false;
+try{const j=JSON.parse(localStorage.getItem(KEY)||"null");if(j){S=j.S||null;H=j.H||[]}}catch(e){}
+if(S&&!S.fin)view="start";
+
+function saveLocal(){try{localStorage.setItem(KEY,JSON.stringify({S,H}))}catch(e){}}
+function save(){if(S)S.u=Date.now();saveLocal();clearTimeout(syncT);syncT=setTimeout(sync,2000)}
+async function sync(){
+  if(!dref)return;if(writing){again=true;return}writing=true;
+  try{await dref.doc("progress").set({S:S?JSON.parse(JSON.stringify(S)):null,u:Date.now()});await dref.doc("history").set({H:JSON.parse(JSON.stringify(H)),u:Date.now()})}catch(e){}
+  writing=false;if(again){again=false;sync()}
+}
+(async()=>{
+  if(!window.claude||typeof claude.use!=="function")return;
+  try{
+    const [u,d]=await Promise.all([claude.use("user"),claude.use("db")]);
+    if(u&&d){const id=await u.id();if(id){
+      const c=d.collection("data/users/"+id);
+      const [p,h]=await Promise.all([c.doc("progress").get(),c.doc("history").get()]);
+      dref=c;let ch=false;
+      if(h.exists){const hd=h.data();if(hd&&Array.isArray(hd.H)&&hd.H.length>H.length){H=JSON.parse(JSON.stringify(hd.H));ch=true}}
+      if(p.exists){const pd=p.data();if(pd&&pd.S&&(!S||(pd.S.u||0)>(S.u||0))){S=JSON.parse(JSON.stringify(pd.S));ch=true}}
+      if(ch){saveLocal();render()}else if(S||H.length)sync();
+    }}
+  }catch(e){}
+  try{const sm=await claude.use("sample");if(sm){sampleFn=sm;if(view==="q")render()}}catch(e){}
+})();
+
+function newAttempt(mode){
+  let ids=QS.map(q=>q.id);
+  if(mode==="retry"){const last=H[H.length-1];ids=last&&last.missed?last.missed.filter(i=>QM[i]):[];if(!ids.length)return}
+  const items={};
+  ids.forEach(id=>{const q=QM[id];items[id]={ord:shuf(q.o.map((_,i)=>i)),sel:[],sub:false,ok:false,hint:false,conf:null,flag:false,t:0,reason:"",grade:null}});
+  S={id:"a"+Date.now(),mode,started:Date.now(),qids:ids,cur:0,items,el:0,fin:false,u:Date.now()};
+  view="q";save();render();scrollTo(0,0);
+}
+const limit=()=>S?FULL_MS*S.qids.length/60:FULL_MS;
+
+function stats(){
+  const n=S.qids.length,st={n,c:0,hints:0,hc:0,hfc:0,un:0,fl:0,dom:{},sc:{},cm:{so:0,sb:0,uo:0,ub:0,no:0},tasks:{},missed:[],tsum:0,ans:0,rs:[]};
+  for(const d in DOM)st.dom[d]={c:0,n:0};
+  S.qids.forEach((id,i)=>{
+    const q=QM[id],it=S.items[id],ok=it.sub&&it.ok;
+    st.dom[q.d].n++;st.sc[q.s]=st.sc[q.s]||{c:0,n:0};st.sc[q.s].n++;
+    if(ok){st.c++;st.dom[q.d].c++;st.sc[q.s].c++}else{st.missed.push(id);st.tasks[q.t]=(st.tasks[q.t]||0)+1}
+    if(!it.sub)st.un++;if(it.flag)st.fl++;
+    if(it.hint){st.hints++;if(ok)st.hc++}else if(ok)st.hfc++;
+    if(it.sub){st.tsum+=it.t;st.ans++;
+      if(it.conf==="sure")ok?st.cm.so++:st.cm.sb++;else if(it.conf==="unsure")ok?st.cm.uo++:st.cm.ub++;else st.cm.no++}
+    if(q.r)st.rs.push({id,i,q,it});
+  });
+  st.scaled=scaled(st.c,n);st.hf=scaled(st.hfc,n);
+  return st;
+}
+
+function finish(){
+  S.fin=true;S.end=Date.now();const st=stats();
+  if(!H.some(h=>h.id===S.id)){const dom={};for(const d in st.dom)dom[d]=[st.dom[d].c,st.dom[d].n];
+    H.push({id:S.id,date:Date.now(),mode:S.mode,n:st.n,c:st.c,sc:st.scaled,hf:st.hf,hints:st.hints,el:S.el,dom,missed:st.missed})}
+  view="res";filter="all";closeModal();save();render();scrollTo(0,0);
+}
+
+/* ---------- header ---------- */
+function bar(){
+  const b=$("#bar");
+  if(view==="q"&&S){
+    const done=S.qids.filter(id=>S.items[id].sub).length,h=S.qids.filter(id=>S.items[id].hint).length;
+    b.innerHTML=`<div class="in"><a class="ttl" href="../" title="All study tools" style="color:inherit;text-decoration:none">CCAR-F practice exam</a>
+    <span class="small"><b>${S.cur+1}</b> of ${S.qids.length} · ${done} answered · ${h} hint${h===1?"":"s"}</span>
+    <span id="clock" title="Time on this question and in total"></span>
+    ${S.paused?`<button class="btn sm pri" data-act="unpause">Resume</button>`:`<button class="btn sm" data-act="pause">Pause</button>`}
+    <button class="btn sm" data-act="nav">Questions</button>
+    <button class="btn sm pri" data-act="askfinish">Finish</button></div><div class="prog"><i style="width:${pct(done,S.qids.length)}%"></i></div>`;
+    tick();
+  }else{
+    b.innerHTML=`<div class="in"><a class="ttl" href="../" title="All study tools" style="display:block;color:inherit;text-decoration:none">CCAR-F practice exam</a>
+    ${view==="res"?`<button class="btn sm" data-act="home">Exam home</button>`:""}</div>`;
+  }
+}
+function tick(){
+  const c=$("#clock");if(!c||!S)return;const it=S.items[S.qids[S.cur]];
+  c.textContent=S.paused?`Paused · total ${mmss(S.el)}`:`This question ${mmss(it?it.t:0)} · Total ${mmss(S.el)}`;
+}
+setInterval(()=>{
+  if(!S||S.fin||S.paused||view!=="q"||document.hidden)return;
+  S.el+=1000;const it=S.items[S.qids[S.cur]];if(it&&!it.sub)it.t+=1000;tick();
+  if(S.el%15000===0)saveLocal();
+},1000);
+
+/* ---------- start ---------- */
+function renderStart(){
+  const inprog=S&&!S.fin,last=H[H.length-1],nm=last&&last.missed?last.missed.length:0;
+  const weights=Object.entries(DOM).map(([d,[n,w]])=>`<i style="width:${w}%;background:${DC[d]}" title="${esc(n)}">${w}%</i>`).join("");
+  const legend=Object.entries(DOM).map(([d,[n,w]])=>`<div><i style="background:${DC[d]}"></i><span>D${d} · ${esc(n)} <span class="mute">(${QS.filter(q=>q.d==d).length} Qs)</span></span></div>`).join("");
+  const hist=H.slice(-6).reverse().map(h=>`<div><span>${new Date(h.date).toLocaleDateString(undefined,{day:"numeric",month:"short"})} · ${h.mode==="retry"?"Missed-only retry":"Full exam"} · ${h.c}/${h.n}${h.hints?` · ${h.hints} hints`:""}</span><b style="text-align:right;color:var(${h.sc>=PASS?"--ok":"--bad"})">${h.sc}</b></div>`).join("");
+  return `<section class="band"><div class="wide hero">
+  <div>
+    <h1>Claude Certified Architect, Foundations: practice exam</h1>
+    <p class="mute" style="font-size:17px;margin:14px 0 0">60 scenario-based questions in the style of CCAR-F, covering all six published scenarios and weighted by the official domain blueprint. After each question you see the answer and the reasoning behind every option.</p>
+    <div class="facts"><div><b>60</b><span>questions</span></div><div><b>Untimed</b><span>time logged per question, with a pause button</span></div><div><b>720</b><span>to pass, on a 100–1,000 scale</span></div><div><b>3</b><span>questions where you type your reasoning</span></div></div>
+    <div class="row">
+      ${inprog?`<button class="btn pri" data-act="resume">Resume attempt · Q${S.cur+1}</button><button class="btn" data-act="asknew">Start over</button>`:`<button class="btn pri" data-act="new">Start full exam</button>`}
+      ${!inprog&&nm?`<button class="btn" data-act="retry">Retry the ${nm} I missed</button>`:""}
+      ${S&&S.fin?`<button class="btn" data-act="lastres">Last results</button>`:""}
+    </div>
+    <ul class="rules mute small">
+      <li>You get one attempt per question, and it locks when you submit. Multi-select questions tell you how many to pick.</li>
+      <li>Hints are there if you need them, but every hint is logged and you also get a hint-free score.</li>
+      <li>Before submitting, mark yourself Sure or Unsure. This builds a calibration matrix that shows your blind spots.</li>
+      <li>There's no countdown. Time on each question is logged, and Pause hides the question and stops the clock while you're away.</li>
+      <li>Unanswered questions count as wrong, as they do on the real exam. Your progress saves as you go.</li>
+    </ul>
+  </div>
+  <div class="sheet">
+    <h3>Exam blueprint</h3>
+    <div class="stack">${weights}</div>
+    <div class="dl">${legend}</div>
+    <h3 style="margin-top:22px">Scenarios</h3>
+    <ol class="small" style="margin:8px 0 0;padding-left:20px">${SC.map(s=>`<li>${esc(s.n)}</li>`).join("")}</ol>
+    <p class="note">The real exam draws 4 of these 6 scenarios. This mock covers all six so you practise every one. All items are original practice questions written from Anthropic's published exam guide, not real exam content.</p>
+    ${hist?`<h3 style="margin-top:22px">Your attempts</h3><div class="hist">${hist}</div>`:""}
+  </div></div></section>`;
+}
+
+/* ---------- question ---------- */
+function renderQ(){
+  const id=S.qids[S.cur],q=QM[id],it=S.items[id],sc=SC[q.s],need=q.a.length,multi=need>1;
+  const opts=it.ord.map((oi,p)=>{
+    let cls="",tag="";const picked=it.sel.includes(oi),right=q.a.includes(oi);
+    if(it.sub){if(right){cls="ok";tag=picked?"Your answer, correct":"Correct answer"}else if(picked){cls="bad";tag="Your answer"}}
+    else if(picked)cls="sel";
+    return `<button class="opt ${cls}" data-act="opt" data-i="${oi}" ${it.sub?"disabled":""} aria-pressed="${picked}">
+      <span class="l">${L(p)}</span><span class="tx">${fmt(q.o[oi])}${tag?`<span class="tag" style="color:var(--${cls==="ok"?"ok":"bad"})">· ${tag}</span>`:""}</span>
+      ${it.sub?`<span class="why">${fmt(q.x[oi])}</span>`:""}</button>`;
+  }).join("");
+  const valid=it.sel.length===need&&(!q.r||it.reason.trim().length>=40);
+  const first=S.cur===0||QM[S.qids[S.cur-1]].s!==q.s;
+  const right=q.a.map(oi=>L(it.ord.indexOf(oi))).join(", ");
+  return `<section class="band"><div class="col">
+  <details class="scen" ${first||!it.sub?"open":""}><summary>Scenario: ${esc(sc.n)}</summary><p>${esc(sc.c)}</p></details>
+  <div class="qn">Question ${S.cur+1}${it.flag?" · Flagged for review":""}</div>
+  <p class="stem">${fmt(q.q)}</p>
+  ${multi?`<span class="need">Select ${need}</span>`:""}
+  <div class="opts" role="group" aria-label="Answer options">${opts}</div>
+  ${it.hint?`<div class="hintbox">Hint: ${fmt(q.h)}</div>`:""}
+  ${q.r?`<div class="rbox"><label for="reason">Explain your reasoning <span class="mute small">(at least 40 characters; ${sampleFn?"Claude grades it after you submit":"you'll self-check it against the key points"})</span></label>
+    <textarea id="reason" ${it.sub?"readonly":""} placeholder="Why is your choice right, and why are the others wrong?">${esc(it.reason)}</textarea>
+    <div class="mute small" id="rc">${it.reason.trim().length} characters</div></div>`:""}
+  ${!it.sub?`<div class="tools">
+    <button class="btn sm" data-act="hint" ${it.hint?"disabled":""}>${it.hint?"Hint shown":"Show hint"}</button>
+    <button class="btn sm" data-act="flag" aria-pressed="${it.flag}">${it.flag?"Unflag":"Flag for review"}</button>
+    <span class="seg" role="group" aria-label="Confidence"><button data-act="conf" data-v="sure" aria-pressed="${it.conf==="sure"}">Sure</button><button data-act="conf" data-v="unsure" aria-pressed="${it.conf==="unsure"}">Unsure</button></span>
+  </div>
+  <button class="btn pri" id="submit" data-act="submit" ${valid?"":"disabled"}>Submit answer</button>`:
+  `<div class="fb ${it.ok?"ok":"bad"}"><div class="v">${it.ok?"Correct":"Incorrect"}</div>
+    <div><b>Correct answer: ${right}</b>${it.hint?` <span class="pill h">Hint used</span>`:""}${it.conf?` <span class="pill">${it.conf==="sure"?"You were sure":"You were unsure"}</span>`:""} <span class="pill">${mmss(it.t)}</span></div>
+    <p>${fmt(q.e)}</p>
+    <div class="meta">Domain ${q.d}: ${esc(DOM[q.d][0])} · Task ${q.t} ${esc(TASK[q.t])}</div></div>
+    ${q.r?gradeBox(q,it):""}
+    ${!it.hint?`<details class="small mute" style="margin-bottom:12px"><summary>See the hint for this question</summary><p>${fmt(q.h)}</p></details>`:""}
+    <div class="tools"><button class="btn sm" data-act="flag" aria-pressed="${it.flag}">${it.flag?"Unflag":"Flag for review"}</button></div>`}
+  <div class="navq">
+    <button class="btn" data-act="prev" ${S.cur===0?"disabled":""}>Previous</button>
+    ${S.cur<S.qids.length-1?`<button class="btn ${it.sub?"pri":""}" data-act="next">${it.sub?"Next question":"Skip for now"}</button>`:`<button class="btn pri" data-act="askfinish">Finish and score</button>`}
+  </div></div></section>`;
+}
+function gradeBox(q,it){
+  const g=it.grade||{};
+  if(g.pending)return `<div class="grade"><h3>Reasoning feedback</h3><p class="mute">Claude is reading your reasoning…</p></div>`;
+  const cov=g.covered||[];
+  const items=q.k.map((k,i)=>{const on=cov.includes(i+1);
+    return g.self?`<li><input type="checkbox" id="kp${i}" data-act="kp" data-i="${i+1}" ${on?"checked":""} style="width:20px;height:20px;margin-top:3px"><label for="kp${i}">${fmt(k)}</label></li>`
+    :`<li><b style="color:var(--${on?"ok":"bad"})">${on?"✓":"✗"}</b><span>${fmt(k)}</span></li>`}).join("");
+  const sc=`${cov.length}/${q.k.length} key points`;
+  return `<div class="grade"><h3>Reasoning feedback · ${sc}${g.verdict?` · ${esc(g.verdict)}`:""}</h3>
+    ${g.fb?`<p style="margin:8px 0 0">${esc(g.fb)}</p>`:""}
+    ${g.self?`<p class="mute small" style="margin:8px 0 0">${g.err?esc(g.err)+" ":""}Tick each key point your reasoning actually made.</p>`:""}
+    <ul>${items}</ul>
+    ${g.self&&sampleFn?`<button class="btn sm" data-act="regrade" style="margin-top:8px">Ask Claude to grade it</button>`:""}</div>`;
+}
+async function grade(id){
+  const q=QM[id],it=S.items[id];
+  if(!sampleFn){it.grade={self:true,covered:[]};save();render();return}
+  it.grade={pending:true};render();
+  const LL=oi=>L(it.ord.indexOf(oi));
+  const prompt=`You are grading a candidate's written reasoning on a practice question for Anthropic's Claude Certified Architect – Foundations exam.
+
+Question: ${q.q}
+Options:
+${it.ord.map((oi,p)=>`${L(p)}. ${q.o[oi]}`).join("\n")}
+Correct answer: ${q.a.map(LL).join(", ")}
+Candidate chose: ${it.sel.map(LL).join(", ")||"nothing"}
+Candidate's reasoning: """${it.reason}"""
+
+Key points a strong rationale covers:
+${q.k.map((k,i)=>`${i+1}. ${k}`).join("\n")}
+
+Judge the reasoning only: credit a key point when the candidate substantively makes it in their own words. Return JSON only, with no other text, in this shape:
+{"covered":[numbers of the key points made],"verdict":"strong" or "partial" or "weak","feedback":"2-3 sentences to the candidate: what was right, what was missing or mistaken, and the one idea to remember for the exam"}`;
+  try{
+    let v;
+    if(typeof sampleFn.json==="function")v=await sampleFn.json(prompt,{modelTier:"quick"});
+    else{const r=await sampleFn(prompt,{modelTier:"quick"});const t=r.text,a=t.indexOf("{"),b=t.lastIndexOf("}");v=JSON.parse(t.slice(a,b+1))}
+    it.grade={covered:[...new Set((v.covered||[]).map(Number))].filter(n=>n>=1&&n<=q.k.length),verdict:String(v.verdict||""),fb:String(v.feedback||""),ai:true};
+  }catch(e){
+    if(e&&e.code==="not_granted")sampleFn=null;
+    it.grade={self:true,covered:[],err:e&&e.code==="rate_limited"?"Claude is busy right now.":"Claude feedback isn't available here."};
+  }
+  save();render();
+}
+
+function renderPaused(){
+  const done=S.qids.filter(id=>S.items[id].sub).length,c=S.qids.filter(id=>S.items[id].sub&&S.items[id].ok).length;
+  return `<section class="band"><div class="col" style="text-align:center;padding:clamp(24px,8vh,80px) 0">
+    <h1>Exam paused</h1>
+    <p class="mute" style="font-size:17px;margin:12px 0 24px">The clock is stopped and the question is hidden. You're on question ${S.cur+1} of ${S.qids.length}, with ${done} answered (${c} correct) and ${mmss(S.el)} spent so far.</p>
+    <button class="btn pri" data-act="unpause" style="min-width:200px">Resume exam</button>
+    <p class="note">Your progress is saved, so it's safe to close this page.</p></div></section>`;
+}
+
+/* ---------- nav drawer ---------- */
+function renderNav(){
+  const groups=SC.map((s,si)=>{const ids=S.qids.map((id,i)=>[id,i]).filter(([id])=>QM[id].s===si);if(!ids.length)return "";
+    return `<h3 style="font-size:14px;margin-top:14px">${esc(s.n)}</h3><div class="grid">${ids.map(([id,i])=>{const it=S.items[id];
+      return `<button class="dot ${i===S.cur?"cur":""} ${it.sub?(it.ok?"ok":"bad"):""} ${it.flag?"fl":""} ${it.hint?"hn":""}" data-act="go" data-i="${i}" aria-label="Question ${i+1}">${i+1}</button>`}).join("")}</div>`}).join("");
+  $("#nav").innerHTML=`<div class="pane" role="dialog" aria-label="Question navigator"><div class="row" style="justify-content:space-between"><h2>Questions</h2><button class="btn sm" data-act="nav">Close</button></div>
+  <div class="legend" style="margin-top:8px"><span>Green = correct</span><span>Red = wrong</span><span>Yellow dot = flagged</span><span>Yellow line = hint used</span></div>${groups}</div>`;
+}
+
+/* ---------- results ---------- */
+function renderRes(){
+  const st=stats(),pass=st.scaled>=PASS,avg=st.ans?st.tsum/st.ans:0;
+  const brow=(name,sub,c,n)=>{const p=pct(c,n);return `<div class="bar"><div class="top"><span>${name}${sub?` <span class="mute">${sub}</span>`:""}</span><span>${c}/${n} · ${p}%</span></div><div class="tr"><i class="${p<69?"lo":""}" style="width:${p}%"></i><em title="≈ pass line"></em></div></div>`};
+  const dom=Object.entries(DOM).map(([d,[n,w]])=>st.dom[d].n?brow(`D${d} ${esc(n)}`,`${w}% of exam`,st.dom[d].c,st.dom[d].n):"").join("");
+  const scn=SC.map((s,i)=>st.sc[i]?brow(esc(s.n),"",st.sc[i].c,st.sc[i].n):"").join("");
+  const tasks=Object.entries(st.tasks).sort((a,b)=>b[1]-a[1]).slice(0,8).map(([t,c])=>`<li><span>${t} ${esc(TASK[t])} <span class="mute">· D${t[0]}</span></span><span>${c} missed</span></li>`).join("");
+  const slow=S.qids.map((id,i)=>({i,t:S.items[id].t,ok:S.items[id].ok,sub:S.items[id].sub})).filter(x=>x.sub).sort((a,b)=>b.t-a.t).slice(0,5)
+    .map(x=>`<li><span>Question ${x.i+1} <span class="pill ${x.ok?"ok":"bad"}">${x.ok?"Correct":"Wrong"}</span></span><span>${mmss(x.t)}</span></li>`).join("");
+  const hn=st.hints,hw=st.n-st.hints,nhc=st.c-st.hc;
+  const rs=st.rs.map(r=>{const g=r.it.grade;const v=g&&g.covered?`${g.covered.length}/${r.q.k.length} key points`:r.it.sub?"Not graded":"Not answered";
+    return `<li><span>Question ${r.i+1} · ${esc(TASK[r.q.t])} <span class="pill ${r.it.ok?"ok":"bad"}">${r.it.ok?"Right choice":"Wrong choice"}</span></span><span>${v}</span></li>`}).join("");
+  const prev=H.length>1?H[H.length-2]:null,cur=H[H.length-1];
+  const delta=prev&&cur&&cur.id===S.id?cur.sc-prev.sc:null;
+  const F=[["all","All"],["wrong","Wrong"],["hint","Hint used"],["sb","Sure but wrong"],["flag","Flagged"],["un","Unanswered"]];
+  const match=id=>{const it=S.items[id];return filter==="all"||(filter==="wrong"&&!(it.sub&&it.ok))||(filter==="hint"&&it.hint)||(filter==="sb"&&it.conf==="sure"&&!(it.sub&&it.ok))||(filter==="flag"&&it.flag)||(filter==="un"&&!it.sub)};
+  const rv=S.qids.map((id,i)=>[id,i]).filter(([id])=>match(id)).map(([id,i])=>review(id,i)).join("")||`<p class="mute">No questions match this filter.</p>`;
+  return `<section class="band"><div class="wide">
+  <div class="res">
+    <div class="slab"><div><span class="pf">${pass?"PASS":"NOT YET"}</span></div>
+      <div class="big">${st.scaled}<small> /1000</small></div>
+      <div style="font-weight:700">${st.c} of ${st.n} correct · pass mark ${PASS}${delta!==null?` · ${delta>=0?"+":""}${delta} vs last attempt`:""}</div></div>
+    <div>
+      <h1 style="font-size:clamp(28px,4vw,40px)">${pass?"You're above the pass line.":"Below the pass line for now."} ${st.hints?`Without hints you'd score ${st.hf}.`:"No hints used."}</h1>
+      <p class="mute" style="margin:10px 0 18px">${S.mode==="retry"?"This was a retry of the questions you missed last time, so the score covers only those. ":""}The weakest areas below are where your next hour of study should go.</p>
+      <div class="kpis">
+        <div><b>${st.hf}</b><span>Hint-free score</span></div>
+        <div><b>${st.hints}</b><span>Hints used</span></div>
+        <div><b>${st.n-st.c}</b><span>Wrong or blank</span></div>
+        <div><b>${mmss(S.el)}</b><span>Total time, excluding pauses</span></div>
+        <div><b>${mmss(avg)}</b><span>Average per question (real exam pace is 2:00)</span></div>
+        <div><b>${st.fl}</b><span>Flagged</span></div>
+      </div>
+    </div>
+  </div>
+  <p class="note">The scaled score is linear: 100 + 900 × the share you got right. Anthropic doesn't publish its raw-to-scaled conversion, so treat 720 as about 69% correct. The black tick on each bar marks that line.</p>
+
+  <div class="two sec">
+    <div><h2>By domain</h2><p class="mute small">Weighted as on the real exam. Start with your weakest heavily weighted domain.</p><div class="bars">${dom}</div></div>
+    <div><h2>By scenario</h2><p class="mute small">The real exam gives you 4 of these 6.</p><div class="bars">${scn}</div></div>
+  </div>
+
+  <div class="two sec">
+    <div><h2>Confidence calibration</h2><p class="mute small">"Sure but wrong" answers are misconceptions. They're the most dangerous on exam day.</p>
+      <div class="cm"><div><b>${st.cm.so}</b><span>Sure and right: solid</span></div><div class="warn"><b>${st.cm.sb}</b><span>Sure but wrong: blind spots</span></div>
+      <div><b>${st.cm.uo}</b><span>Unsure but right: shaky</span></div><div><b>${st.cm.ub}</b><span>Unsure and wrong: known gaps</span></div></div>
+      ${st.cm.no?`<p class="note">${st.cm.no} answered without a confidence mark.</p>`:""}</div>
+    <div><h2>Hints</h2><p class="mute small">Hinted answers count toward your score here, but they don't reflect exam-day readiness.</p>
+      <div class="bars">${hn?brow("With a hint","",st.hc,hn):""}${hw?brow("Without a hint","",nhc,hw):""}</div>
+      ${hn?"":`<p class="mute">No hints used. Your score is fully unassisted.</p>`}</div>
+  </div>
+
+  <div class="two sec">
+    <div><h2>Task statements to revisit</h2>${tasks?`<ul class="list">${tasks}</ul>`:`<p class="mute">Nothing missed.</p>`}</div>
+    <div><h2>Pace</h2><p class="mute small">The real exam gives you 2 minutes per question. These took you longest:</p>${slow?`<ul class="list">${slow}</ul>`:`<p class="mute">No answered questions.</p>`}</div>
+  </div>
+
+  ${rs?`<div class="sec"><h2>Written reasoning</h2><ul class="list">${rs}</ul></div>`:""}
+
+  <div class="sec row">
+    ${st.missed.length?`<button class="btn pri" data-act="retrycur">Retry the ${st.missed.length} I missed</button>`:""}
+    <button class="btn" data-act="new">New full attempt</button>
+    <button class="btn" data-act="copy">Copy results for Claude</button>
+  </div>
+  <p class="note">Paste the copied results into a chat with Claude to get a study plan targeted at your weak task statements.</p>
+
+  <div class="sec"><h2>Review every question</h2>
+    <div class="chips" role="group" aria-label="Filter">${F.map(([k,t])=>`<button class="chip" data-act="filter" data-v="${k}" aria-pressed="${filter===k}">${t}</button>`).join("")}</div>
+    ${rv}</div>
+  </div></section>`;
+}
+function review(id,i){
+  const q=QM[id],it=S.items[id],ok=it.sub&&it.ok;
+  const opts=it.ord.map((oi,p)=>{const picked=it.sel.includes(oi),right=q.a.includes(oi);
+    return `<div class="opt ${right?"ok":picked?"bad":""}" style="cursor:default"><span class="l">${L(p)}</span><span class="tx">${fmt(q.o[oi])}${picked?`<span class="tag">· your answer</span>`:""}</span><span class="why">${fmt(q.x[oi])}</span></div>`}).join("");
+  return `<details class="rv"><summary><b>Q${i+1}</b><span class="pill ${ok?"ok":"bad"}">${ok?"Correct":it.sub?"Wrong":"Unanswered"}</span>${it.hint?`<span class="pill h">Hint</span>`:""}${it.conf?`<span class="pill">${it.conf==="sure"?"Sure":"Unsure"}</span>`:""}${it.flag?`<span class="pill h">Flagged</span>`:""}
+    <span class="s">Task ${q.t} ${esc(TASK[q.t])} · ${esc(SC[q.s].n)}</span><span class="pill">${mmss(it.t)}</span></summary>
+    <div class="body"><p class="stem" style="font-size:17px">${fmt(q.q)}</p><div class="opts">${opts}</div>
+    <p><b>Why:</b> ${fmt(q.e)}</p><p class="mute small"><b>Hint:</b> ${fmt(q.h)}</p>
+    ${q.r&&it.reason?`<p class="small"><b>Your reasoning:</b> ${esc(it.reason)}</p>${it.grade&&it.grade.fb?`<p class="small"><b>Claude's feedback:</b> ${esc(it.grade.fb)}</p>`:""}`:""}</div></details>`;
+}
+function summaryText(){
+  const st=stats(),d=Object.entries(DOM).map(([k,[n]])=>`D${k} ${n}: ${st.dom[k].c}/${st.dom[k].n} (${pct(st.dom[k].c,st.dom[k].n)}%)`).join("\n");
+  const t=Object.entries(st.tasks).sort((a,b)=>b[1]-a[1]).map(([k,c])=>`${k} ${TASK[k]} (${c})`).join("; ");
+  const sb=S.qids.map((id,i)=>[id,i]).filter(([id])=>S.items[id].conf==="sure"&&!(S.items[id].sub&&S.items[id].ok)).map(([id,i])=>`Q${i+1} (${QM[id].t})`).join(", ");
+  return `CCAR-F practice exam results (${new Date().toLocaleDateString()})
+Score: ${st.scaled}/1000 (${st.scaled>=PASS?"pass":"below 720"}), ${st.c}/${st.n} correct. Hint-free score: ${st.hf}. Hints used: ${st.hints}. Time: ${mmss(S.el)}.
+${d}
+Missed task statements: ${t||"none"}
+Sure but wrong: ${sb||"none"}
+Please build me a focused study plan for my weak task statements and quiz me on the blind spots.`;
+}
+
+/* ---------- modal ---------- */
+function modal(h){const m=$("#modal");m.innerHTML=`<div class="box">${h}</div>`;m.classList.add("on");const f=m.querySelector("button,textarea");f&&f.focus()}
+function closeModal(){const m=$("#modal");m.classList.remove("on");m.innerHTML=""}
+
+/* ---------- render + events ---------- */
+function render(){
+  bar();
+  const a=$("#app");
+  if(view==="q"&&S&&!S.fin)a.innerHTML=S.paused?renderPaused():renderQ();
+  else if(view==="res"&&S&&S.fin)a.innerHTML=renderRes();
+  else{view="start";a.innerHTML=renderStart();bar()}
+  if($("#nav").classList.contains("on")&&S)renderNav();
+}
+function go(i){if(!S)return;S.cur=Math.max(0,Math.min(S.qids.length-1,i));save();render();scrollTo(0,0)}
+function act(el){
+  const a=el.dataset.act,it=S&&S.items[S.qids[S.cur]],q=S&&QM[S.qids[S.cur]];
+  switch(a){
+    case "new":closeModal();newAttempt("full");break;
+    case "retry":case "retrycur":newAttempt("retry");break;
+    case "resume":view="q";S.paused=false;save();render();break;
+    case "pause":S.paused=true;$("#nav").classList.remove("on");save();render();break;
+    case "unpause":S.paused=false;save();render();scrollTo(0,0);break;
+    case "lastres":view="res";render();break;
+    case "home":view="start";render();scrollTo(0,0);break;
+    case "asknew":modal(`<h2>Start over?</h2><p class="mute">Your current attempt (question ${S.cur+1} of ${S.qids.length}) will be discarded and won't appear in your history.</p><div class="row"><button class="btn" data-act="close">Keep it</button><button class="btn pri" data-act="new">Discard and start over</button></div>`);break;
+    case "opt":{if(it.sub)return;const oi=+el.dataset.i,need=q.a.length;
+      if(need===1)it.sel=[oi];else if(it.sel.includes(oi))it.sel=it.sel.filter(x=>x!==oi);else if(it.sel.length<need)it.sel.push(oi);else return;
+      save();render();break}
+    case "hint":it.hint=true;save();render();break;
+    case "flag":it.flag=!it.flag;save();render();break;
+    case "conf":it.conf=it.conf===el.dataset.v?null:el.dataset.v;save();render();break;
+    case "submit":{if(it.sub||it.sel.length!==q.a.length)return;if(q.r&&it.reason.trim().length<40)return;
+      it.sub=true;it.ok=same(it.sel,q.a);save();render();if(q.r)grade(S.qids[S.cur]);break}
+    case "regrade":grade(S.qids[S.cur]);break;
+    case "kp":{const n=+el.dataset.i,g=it.grade;if(!g)return;g.covered=el.checked?[...new Set([...(g.covered||[]),n])]:(g.covered||[]).filter(x=>x!==n);save();break}
+    case "prev":go(S.cur-1);break;
+    case "next":go(S.cur+1);break;
+    case "go":$("#nav").classList.remove("on");go(+el.dataset.i);break;
+    case "nav":{const n=$("#nav");n.classList.toggle("on");n.setAttribute("aria-hidden",!n.classList.contains("on"));if(n.classList.contains("on"))renderNav();break}
+    case "askfinish":{const st=stats();modal(`<h2>Finish and score?</h2><p class="mute">${st.un?`<b>${st.un} unanswered</b> will count as wrong. `:"Every question is answered. "}${st.fl?`${st.fl} flagged. `:""}You can't change answers after this.</p><div class="row"><button class="btn" data-act="close">Keep going</button><button class="btn pri" data-act="finish">Finish and score</button></div>`);break}
+    case "finish":finish();break;
+    case "close":closeModal();break;
+    case "filter":filter=el.dataset.v;render();break;
+    case "copy":{const t=summaryText();const done=()=>{el.textContent="Copied";setTimeout(()=>{el.textContent="Copy results for Claude"},1800)};
+      try{navigator.clipboard.writeText(t).then(done,()=>modal(`<h2>Copy your results</h2><textarea readonly>${esc(t)}</textarea><button class="btn pri" data-act="close">Done</button>`))}
+      catch(e){modal(`<h2>Copy your results</h2><textarea readonly>${esc(t)}</textarea><button class="btn pri" data-act="close">Done</button>`)}break}
+  }
+}
+document.addEventListener("click",e=>{
+  const el=e.target.closest("[data-act]");
+  if(!el){if(e.target.id==="nav"){e.target.classList.remove("on")}else if(e.target.id==="modal")closeModal();return}
+  if(el.dataset.act==="kp")return;
+  act(el);
+});
+document.addEventListener("change",e=>{if(e.target.dataset&&e.target.dataset.act==="kp")act(e.target)});
+document.addEventListener("input",e=>{
+  if(e.target.id!=="reason"||!S)return;const it=S.items[S.qids[S.cur]],q=QM[S.qids[S.cur]];
+  it.reason=e.target.value;const n=it.reason.trim().length;$("#rc").textContent=n+" characters"+(n<40?` · ${40-n} more to go`:"");
+  const b=$("#submit");if(b)b.disabled=!(it.sel.length===q.a.length&&n>=40);
+  clearTimeout(window.__rt);window.__rt=setTimeout(saveLocal,600);
+});
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape"){closeModal();$("#nav").classList.remove("on");return}
+  if(view!=="q"||!S||S.paused||$("#modal").classList.contains("on")||/TEXTAREA|INPUT/.test(e.target.tagName)||e.metaKey||e.ctrlKey||e.altKey)return;
+  const it=S.items[S.qids[S.cur]],k=e.key.toLowerCase();
+  if(/^[a-e]$/.test(k)&&!it.sub){const p=k.charCodeAt(0)-97;if(p<it.ord.length){act({dataset:{act:"opt",i:String(it.ord[p])}})}}
+  else if(e.key==="ArrowRight")go(S.cur+1);else if(e.key==="ArrowLeft")go(S.cur-1);
+  else if(e.key==="Enter"&&!it.sub&&e.target.tagName!=="BUTTON"){const b=$("#submit");if(b&&!b.disabled)act(b)}
+});
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&S)save()});
+render();
+}
+</script>
+</body>
+</html>

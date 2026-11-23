@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CCAR-F blind-spot diagnostic</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#eef1f4);--mute:light-dark(#5b6672,#9aa5b1);
+--line:light-dark(#e1e5ea,#27313b);--card:light-dark(#f5f7f9,#161e26);--y:#ffd84a;
+--ok:light-dark(#1d7349,#63d59c);--okbg:light-dark(#e9f6ef,#11281d);--bad:light-dark(#b3261e,#ff8f86);--badbg:light-dark(#fdeceb,#2d1614);
+--hint:light-dark(#7a5200,#ffd84a);--hintbg:light-dark(#fff8da,#272210)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit}
+a{color:inherit}
+code{font:600 .92em/1.3 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--card);border:1px solid var(--line);border-radius:5px;padding:1px 5px;overflow-wrap:anywhere}
+h1,h2,h3{line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:clamp(30px,5vw,44px);font-weight:800;letter-spacing:-.02em}
+h2{font-size:22px;font-weight:700}h3{font-size:17px;font-weight:700}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.col{max-width:820px;margin:0 auto}
+.mute{color:var(--mute)}.small{font-size:14px}
+#bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+#bar .in{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:10px max(5vw,16px);max-width:1260px;margin:0 auto}
+#bar .ttl{font-weight:800;margin-right:auto;text-decoration:none}
+.prog{height:4px;background:var(--line)}.prog i{display:block;height:100%;background:var(--ink);transition:width .3s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);font-weight:700;cursor:pointer;white-space:nowrap;text-decoration:none}
+.btn:hover{border-color:var(--ink)}
+.btn.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn[disabled]{opacity:.4;cursor:not-allowed}
+.btn.sm{min-height:36px;padding:0 12px;font-size:14px}
+:focus-visible{outline:3px solid #3b82f6;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.scen{background:var(--card);border-radius:12px;padding:14px 18px;margin-bottom:22px}
+.scen summary{cursor:pointer;font-weight:700}.scen p{margin:8px 0 0;color:var(--mute)}
+.qn{font-weight:700;color:var(--mute);font-size:14px;margin-bottom:8px}
+.stem{font-size:19px;font-weight:600;line-height:1.5;margin:0 0 6px}
+.need{display:inline-block;font-weight:700;font-size:14px;background:var(--ink);color:var(--bg);border-radius:6px;padding:2px 10px;margin:6px 0 4px}
+.opts{display:grid;gap:10px;margin:16px 0}
+.opt{display:grid;grid-template-columns:34px minmax(0,1fr);gap:4px 12px;align-items:start;text-align:left;width:100%;padding:13px 16px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);cursor:pointer;min-height:44px}
+.opt:hover:not([disabled]){border-color:var(--mute)}
+.opt .l{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-weight:800;font-size:14px}
+.opt .tx{padding-top:3px}
+.opt.sel{border-color:var(--ink);background:var(--card)}.opt.sel .l{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}.opt.ok .l{background:var(--ok);color:var(--bg);border-color:var(--ok)}
+.opt.bad{border-color:var(--bad);background:var(--badbg)}.opt.bad .l{background:var(--bad);color:var(--bg);border-color:var(--bad)}
+.opt[disabled]{cursor:default}
+.opt .why{grid-column:2;font-size:14px;color:var(--mute)}
+.hintbox{background:var(--hintbg);color:var(--hint);border-radius:12px;padding:12px 16px;font-weight:600;margin:4px 0 14px}
+.seg{display:inline-flex;border:1.5px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{border:0;background:var(--bg);min-height:40px;padding:0 14px;font-weight:700;font-size:14px;cursor:pointer}
+.seg button+button{border-left:1.5px solid var(--line)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.fb{border-radius:14px;padding:18px 20px;margin:6px 0 18px}
+.fb.ok{background:var(--okbg)}.fb.bad{background:var(--badbg)}
+.fb .v{font-size:20px;font-weight:800;margin-bottom:4px}
+.fb.ok .v{color:var(--ok)}.fb.bad .v{color:var(--bad)}
+.fb p{margin:8px 0 0}
+.navq{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding-top:18px;margin-top:10px}
+.note{font-size:14px;color:var(--mute);border-left:3px solid var(--line);padding-left:12px;margin:18px 0}
+.slab{background:var(--y);color:#101418;border-radius:18px;padding:24px 26px;margin:20px 0}
+.slab .big{font-size:clamp(56px,10vw,96px);font-weight:800;line-height:.95;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.slab .big small{font-size:.3em;font-weight:700;letter-spacing:0}
+.bars{display:grid;gap:12px;margin:14px 0 26px}
+.bars .b{display:grid;grid-template-columns:minmax(0,1fr) 52px;gap:4px 12px;align-items:center}
+.bars .t{height:10px;background:var(--line);border-radius:6px;overflow:hidden;grid-column:1/-1}
+.bars .t i{display:block;height:100%;background:var(--ink)}
+.tasks{display:grid;gap:8px;margin:12px 0 26px;padding:0;list-style:none}
+.tasks li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 14px;border:1.5px solid var(--line);border-radius:12px}
+.pill{font-size:12px;font-weight:800;border-radius:999px;padding:2px 10px;white-space:nowrap}
+.pill.bad{background:var(--badbg);color:var(--bad)}.pill.uns{background:var(--hintbg);color:var(--hint)}.pill.bs{background:var(--bad);color:var(--bg)}
+@media (max-width:560px){.tasks li{grid-template-columns:minmax(0,1fr)}.navq{flex-wrap:wrap}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="bar"><div class="in"><a class="ttl" href="../">CCAR-F diagnostic</a><span id="count" class="mute small"></span></div><div class="prog"><i id="pg" style="width:0"></i></div></div>
+<main id="app" class="band"><div class="col"><p class="mute">Loading question banks…</p></div></main>
+<script>
+"use strict";
+const KEY="ccarf-diagnostic-v1";
+const BANKS=[["../exam-1/questions.js","Exam 1"],["../exam-2/questions.js","Exam 2"],["../exam-3/questions.js","Exam 3"]];
+let POOL=[],DOM={},TASK={},S=null,view="start";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmt=s=>esc(s).replace(/`([^`]+)`/g,"<code>$1</code>");
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const L="ABCDEFGH";
+
+function load(i){
+  if(i>=BANKS.length){init();return}
+  window.QS=null;window.SC=null;
+  const s=document.createElement("script");s.src=BANKS[i][0];
+  s.onload=()=>{const sc=window.SC||[];DOM=window.DOM||DOM;TASK=Object.assign({},TASK,window.TASK||{});
+    (window.QS||[]).forEach(q=>POOL.push({...q,key:BANKS[i][1]+":"+q.id,src:BANKS[i][1],scen:sc[q.s]||null,ans:Array.isArray(q.a)?q.a:[q.a]}));load(i+1)};
+  s.onerror=()=>{$("#app").innerHTML=`<div class="col"><h2>Couldn't load ${esc(BANKS[i][0])}</h2><p class="mute">Open this page from the repository's folder structure (or the GitHub Pages site) so the exam banks sit next to it.</p></div>`};
+  document.head.appendChild(s);
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function init(){
+  try{const j=JSON.parse(localStorage.getItem(KEY)||"null");if(j&&j.items)S=j}catch(e){}
+  if(S&&S.items.some(it=>!POOL.find(q=>q.key===it.k)))S=null;
+  view=S?(S.done?"res":"q"):"start";render();
+}
+function tasksSorted(){return Object.keys(TASK).sort((a,b)=>{const[x,y]=a.split(".").map(Number),[u,v]=b.split(".").map(Number);return x-u||y-v})}
+function newRun(){
+  const items=tasksSorted().map(t=>{const c=POOL.filter(q=>q.t===t);if(!c.length)return null;const q=c[Math.floor(Math.random()*c.length)];return{k:q.key,ord:shuf(q.o.map((_,i)=>i)),sel:[],conf:null,hint:false,done:false,ok:null}}).filter(Boolean);
+  S={items,pos:0,done:false,started:Date.now()};save();view="q";render();scrollTo(0,0);
+}
+const qOf=it=>POOL.find(q=>q.key===it.k);
+
+function render(){
+  const n=S?S.items.length:0,d=S?S.items.filter(i=>i.done).length:0;
+  $("#pg").style.width=(n?d/n*100:0)+"%";$("#count").textContent=S&&!S.done?`${d}/${n} answered`:"";
+  if(view==="start")return start();if(view==="res")return results();question();
+}
+function start(){
+  const n=tasksSorted().length;
+  $("#app").innerHTML=`<div class="col">
+  <h1>Blind-spot diagnostic</h1>
+  <p style="font-size:18px">One question for each of the ${n} CCAR-F task statements, drawn at random from the ${POOL.length} questions across the three practice exams. Mark how sure you are before you answer. At the end you get a list of weak task statements, and each one links to its flashcards.</p>
+  <p class="mute">Takes about 40 minutes. Each run draws a fresh set of questions. Progress is saved in this browser.</p>
+  <div class="row" style="margin-top:20px"><button class="btn pri" data-act="new">Start diagnostic</button><a class="btn" href="../">All study tools</a></div>
+  <p class="note">Unofficial practice material. These are original questions, not real exam content, and aren't affiliated with or endorsed by Anthropic.</p></div>`;
+}
+function question(){
+  const it=S.items[S.pos],q=qOf(it),need=q.ans.length,dom=DOM[q.d]?DOM[q.d][0]:"";
+  const opts=it.ord.map((oi,i)=>{let c="";if(it.done){if(q.ans.includes(oi))c="ok";else if(it.sel.includes(oi))c="bad"}else if(it.sel.includes(oi))c="sel";
+    const why=it.done&&q.x&&q.x[oi]?`<span class="why">${fmt(q.x[oi])}</span>`:"";
+    return `<button class="opt ${c}" data-act="pick" data-i="${oi}" ${it.done?"disabled":""} aria-pressed="${it.sel.includes(oi)}"><span class="l">${L[i]}</span><span class="tx">${fmt(q.o[oi])}</span>${why}</button>`}).join("");
+  const can=it.sel.length===need&&it.conf;
+  $("#app").innerHTML=`<div class="col">
+  ${q.scen?`<details class="scen"><summary>Scenario: ${esc(q.scen.n)}</summary><p>${fmt(q.scen.c)}</p></details>`:""}
+  <div class="qn">Question ${S.pos+1} of ${S.items.length} · Task ${q.t} ${esc(TASK[q.t]||"")} · ${esc(dom)}</div>
+  <p class="stem">${fmt(q.q)}</p>${need>1?`<span class="need">Choose ${need}</span>`:""}
+  <div class="opts">${opts}</div>
+  ${!it.done&&it.hint&&q.h?`<div class="hintbox">Hint: ${fmt(q.h)}</div>`:""}
+  ${it.done?`<div class="fb ${it.ok?"ok":"bad"}"><div class="v">${it.ok?"Correct":"Not quite"}${it.conf==="unsure"?" · you were unsure":it.ok?"":" · you were sure"}</div>${q.e?`<p>${fmt(q.e)}</p>`:""}<p class="small mute">From ${esc(q.src)} (${esc(q.id)}). <a href="../flashcards/#tasks=${q.t}">Flashcards for task ${q.t}</a></p></div>`
+   :`<div class="row" style="margin:6px 0 16px"><span class="small mute">How sure are you?</span><div class="seg"><button data-act="conf" data-v="sure" aria-pressed="${it.conf==="sure"}">Sure</button><button data-act="conf" data-v="unsure" aria-pressed="${it.conf==="unsure"}">Unsure</button></div>${q.h&&!it.hint?`<button class="btn sm" data-act="hint">Show hint</button>`:""}</div>`}
+  <div class="navq"><button class="btn" data-act="prev" ${S.pos===0?"disabled":""}>Back</button>
+  ${it.done?(S.pos<S.items.length-1?`<button class="btn pri" data-act="next">Next question</button>`:`<button class="btn pri" data-act="finish">See my blind spots</button>`)
+   :`<button class="btn pri" data-act="submit" ${can?"":"disabled"}>${it.sel.length<need?`Select ${need-it.sel.length} more`:!it.conf?"Mark Sure or Unsure":"Check answer"}</button>`}</div>
+  <div class="row" style="margin-top:22px"><button class="btn sm" data-act="restart">Start a new run</button></div></div>`;
+}
+function results(){
+  const items=S.items.map(it=>({it,q:qOf(it)}));const ok=items.filter(x=>x.it.ok).length,n=items.length;
+  const byD={};items.forEach(({it,q})=>{(byD[q.d]=byD[q.d]||[0,0])[1]++;if(it.ok)byD[q.d][0]++});
+  const bs=items.filter(x=>!x.it.ok&&x.it.conf==="sure"),wrong=items.filter(x=>!x.it.ok&&x.it.conf!=="sure"),shaky=items.filter(x=>x.it.ok&&(x.it.conf==="unsure"||x.it.hint));
+  const weak=[...bs,...wrong,...shaky].map(x=>x.q.t);
+  const li=(x,cls,lab)=>`<li><span class="pill ${cls}">${lab}</span><span><b>${x.q.t}</b> ${esc(TASK[x.q.t]||"")}</span><a class="btn sm" href="../flashcards/#tasks=${x.q.t}">Flashcards</a></li>`;
+  $("#app").innerHTML=`<div class="col">
+  <h1>Your blind spots</h1>
+  <div class="slab"><div class="big">${ok}<small> / ${n} correct</small></div><div style="font-weight:700;margin-top:8px">${bs.length} sure-but-wrong · ${wrong.length} wrong and unsure · ${shaky.length} right but shaky</div></div>
+  <h2>By domain</h2><div class="bars">${Object.keys(byD).sort().map(d=>{const[a,b]=byD[d];return`<div class="b"><span>D${d} ${esc(DOM[d]?DOM[d][0]:"")} <span class="mute small">(${DOM[d]?DOM[d][1]:"?"}% of exam)</span></span><b style="text-align:right">${Math.round(a/b*100)}%</b><div class="t"><i style="width:${a/b*100}%"></i></div></div>`}).join("")}</div>
+  ${weak.length?`<div class="row" style="margin-bottom:10px"><a class="btn pri" href="../flashcards/#tasks=${[...new Set(weak)].join(",")}">Study all ${new Set(weak).size} weak tasks as flashcards</a></div>`:""}
+  ${bs.length?`<h2>Sure but wrong</h2><p class="mute small">The most dangerous kind of miss: you'd walk into the exam confident here. Study these first.</p><ul class="tasks">${bs.map(x=>li(x,"bs","Blind spot")).join("")}</ul>`:""}
+  ${wrong.length?`<h2>Wrong</h2><ul class="tasks">${wrong.map(x=>li(x,"bad","Wrong")).join("")}</ul>`:""}
+  ${shaky.length?`<h2>Right, but shaky</h2><p class="mute small">You were unsure or used the hint.</p><ul class="tasks">${shaky.map(x=>li(x,"uns","Shaky")).join("")}</ul>`:""}
+  ${!weak.length?`<p style="font-size:18px">Clean sweep, with no hints and full confidence. Take a full mock (Exam 3's sitting mode) to confirm.</p>`:""}
+  <div class="row" style="margin-top:10px"><button class="btn" data-act="review">Review answers</button><button class="btn" data-act="new">Run a new diagnostic</button><a class="btn" href="../">All study tools</a></div>
+  <p class="note">Each task statement gets a single question, so a single miss is a signal to check, not a verdict. Confirm a weak area with that domain's topic quiz on the flashcards page.</p></div>`;
+}
+document.addEventListener("click",e=>{const el=e.target.closest("[data-act]");if(!el)return;const a=el.dataset.act;
+  if(a==="new"){newRun();return}
+  if(a==="restart"){if(confirm("Discard this run and draw a new set of questions?"))newRun();return}
+  if(a==="review"){S.pos=0;view="q";render();scrollTo(0,0);return}
+  const it=S&&S.items[S.pos];if(!it)return;const q=qOf(it);
+  if(a==="pick"&&!it.done){const i=+el.dataset.i;if(q.ans.length===1)it.sel=[i];else it.sel=it.sel.includes(i)?it.sel.filter(x=>x!==i):it.sel.length<q.ans.length?[...it.sel,i]:it.sel;save();render()}
+  else if(a==="conf"&&!it.done){it.conf=el.dataset.v;save();render()}
+  else if(a==="hint"){it.hint=true;save();render()}
+  else if(a==="submit"){it.done=true;it.ok=it.sel.length===q.ans.length&&it.sel.every(i=>q.ans.includes(i));save();render()}
+  else if(a==="next"){S.pos++;save();render();scrollTo(0,0)}
+  else if(a==="prev"){S.pos--;save();render();scrollTo(0,0)}
+  else if(a==="finish"){S.done=true;save();view="res";render();scrollTo(0,0)}
+});
+load(0);
+</script>
+</body>
+</html>
