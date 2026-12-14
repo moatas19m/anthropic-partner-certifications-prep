@@ -3,7 +3,7 @@
 This plan assumes 1–2 hours a day alongside a full-time job, over about three weeks. Compress it if you have more time. Each step uses a tool in this repository, and everything runs in the browser and saves progress locally.
 
 ## Week 0 — Orientation (1–2 sessions)
-1. Read the [official exam guide](exam-guide.md) end to end, especially the task statements and the 12 sample questions.
+1. Read the [exam guide page](../exam-guide/) for format, scoring and the full syllabus, then the official guide PDF end to end, especially the task statements and the 12 sample questions.
 2. Take the free Anthropic Academy courses that match the domains. *Claude Code in Action*, *Building with the Claude API*, *Introduction to Model Context Protocol* and *Introduction to Agent Skills* cover most of the syllabus.
 3. Skim [exam-vs-current-docs.md](exam-vs-current-docs.md) so the renamed and changed features don't trip you up.
 

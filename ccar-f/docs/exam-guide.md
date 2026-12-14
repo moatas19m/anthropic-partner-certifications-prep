@@ -2,6 +2,8 @@
 
 The official exam guide is Anthropic's document. It is **linked here, not copied into this repository**, because it carries no licence that allows redistribution. Always download the current version from Anthropic.
 
+For the full syllabus (all 30 task statements), scoring details and the retake policy, see the **[exam guide page](https://moatas19m.github.io/anthropic-partner-certifications-prep/ccar-f/exam-guide/)** ([source](../exam-guide/index.html)).
+
 ## Official links
 
 | What | Link |

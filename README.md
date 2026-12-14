@@ -9,7 +9,7 @@ Free, open-source study kits for Anthropic's Claude certifications. Each kit has
 
 | Certification | Status | What's in the kit |
 |---|---|---|
-| [Claude Certified Architect – Foundations (CCAR-F)](ccar-f/) | ✅ Available | 3 practice exams (210 questions), 120 flashcards, 5 × 20-question topic quizzes, a 30-question diagnostic, a study plan, docs |
+| [Claude Certified Architect – Foundations (CCAR-F)](ccar-f/) | ✅ Available | Exam guide and syllabus page, 3 practice exams (210 questions), 120 flashcards, 5 × 20-question topic quizzes, a 30-question diagnostic, a study plan, docs |
 | Claude Certified Architect – Professional (CCAR-P) | 🛠 Planned | Will target the guide that takes effect on 7 December 2026 |
 
 ---
@@ -20,6 +20,7 @@ Free, open-source study kits for Anthropic's Claude certifications. Each kit has
 
 | Tool | Path | What it does |
 |---|---|---|
+| **Exam guide** | [`ccar-f/exam-guide/`](ccar-f/exam-guide/) | One page with everything about the exam: format, how scoring works (scaled, criterion-referenced, domain percentages for information only), retake policy, the six scenarios with their primary domains, and all 30 task statements by domain and weight. Each shows how many cards and questions the kit has for it, with links to its flashcards. |
 | **Diagnostic** | [`ccar-f/diagnostic/`](ccar-f/diagnostic/) | One question for each of the 30 task statements, drawn at random from all 210 exam questions. You mark Sure or Unsure before answering. The results separate *sure but wrong* (blind spots), *wrong*, and *right but shaky*, and link each one to its flashcards. |
 | **Flashcards and quizzes** | [`ccar-f/flashcards/`](ccar-f/flashcards/) | 120 cards covering every task statement: concepts, worked cases, exam traps, comparisons and recall. Ten focus areas are flagged and covered in extra depth. Five scenario quizzes (one per domain, 20 questions each), where every answer links to the cards that explain it. Mastery tracking per domain. |
 | **Exam 1** | [`ccar-f/exam-1/`](ccar-f/exam-1/) | 60 questions in the real exam's style, covering all six scenarios, plus 3 typed-reasoning questions. |
@@ -55,7 +56,7 @@ python3 -m http.server 8000     # any static server works
 ```
 Opening the HTML files directly (`file://`) also works in most browsers.
 
-**Suggested order:** diagnostic → flashcards for your weak tasks → Exam 1 with hints → topic quizzes → Exam 2 without hints → Exam 3 sittings until you score 720+ hint-free twice. The full plan is in [study-plan.md](ccar-f/docs/study-plan.md).
+**Suggested order:** read the [exam guide page](https://moatas19m.github.io/anthropic-partner-certifications-prep/ccar-f/exam-guide/) → diagnostic → flashcards for your weak tasks → Exam 1 with hints → topic quizzes → Exam 2 without hints → Exam 3 sittings until you score 720+ hint-free twice. The full plan is in [study-plan.md](ccar-f/docs/study-plan.md).
 
 **Your data:** progress is stored in your browser's `localStorage` and never leaves your machine. Clearing site data resets it. Use a different browser profile if you want separate attempts.
 
@@ -69,6 +70,7 @@ Anthropic's exam guides are **linked, not copied**, because they're Anthropic's 
 ├── index.html                 # landing page (GitHub Pages)
 ├── ccar-f/
 │   ├── index.html             # CCAR-F hub
+│   ├── exam-guide/            # format, scoring, retakes, scenarios, full syllabus
 │   ├── diagnostic/            # loads the three exam banks
 │   ├── flashcards/            # cards.js, quizzes.js
 │   ├── exam-1/ exam-2/ exam-3/  # index.html + questions.js each

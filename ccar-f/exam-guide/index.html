@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CCAR-F exam guide · format, scoring and full syllabus</title>
+<meta name="description" content="Everything about the Claude Certified Architect – Foundations (CCAR-F) exam in one page: format, scoring, retake policy, the six scenarios, and all 30 task statements by domain and weight.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#eef1f4);--mute:light-dark(#5b6672,#9aa5b1);--line:light-dark(#e1e5ea,#27313b);--card:light-dark(#f5f7f9,#161e26);--y:#ffd84a;--hint:light-dark(#7a5200,#ffd84a);--hintbg:light-dark(#fff8da,#272210)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif}
+a{color:inherit}
+h1,h2,h3{line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5.5vw,52px);font-weight:800;letter-spacing:-.025em}
+h2{font-size:clamp(22px,3vw,28px);font-weight:800;margin:0 0 14px}
+h3{font-size:20px;font-weight:800}
+p{margin:0 0 12px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 max(5vw,16px)}
+header.top{padding-top:clamp(28px,5vw,56px);padding-bottom:8px}
+.lede{font-size:clamp(17px,2.1vw,19px);max-width:760px;margin:14px 0 0}
+.mute{color:var(--mute)}.small{font-size:14px}
+.k{font-size:13px;font-weight:800;color:var(--mute);text-transform:uppercase;letter-spacing:.06em;margin:0 0 4px}
+nav.toc{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);margin-top:24px}
+nav.toc .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:10px;padding-bottom:10px;scrollbar-width:thin}
+nav.toc a{flex:0 0 auto;white-space:nowrap;text-decoration:none;font-weight:700;font-size:14px;padding:6px 12px;border-radius:999px;border:1.5px solid var(--line)}
+nav.toc a:hover{border-color:var(--ink)}
+section.s{padding:clamp(32px,5vw,56px) 0 0}
+.warn{background:var(--y);color:#101418;border-radius:14px;padding:14px 18px;margin:22px 0 0;font-weight:600;max-width:820px}
+.warn a{font-weight:800}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.facts div{background:var(--bg);padding:14px 18px}.facts span{display:block;font-size:13px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.05em}.facts b{display:block;font-size:19px;font-weight:800;margin-top:2px}.facts small{display:block;color:var(--mute);font-size:14px;margin-top:2px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
+.box{border:1.5px solid var(--line);border-radius:16px;padding:20px 22px}
+.box h3{font-size:18px;margin-bottom:10px}
+.box ul{margin:0;padding-left:20px}.box li{margin:6px 0}
+.wt{display:grid;gap:12px;margin:6px 0 0}
+.wt a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:baseline;text-decoration:none}
+.wt .t{grid-column:1/-1;height:12px;background:var(--line);border-radius:6px;overflow:hidden}.wt .t i{display:block;height:100%;background:var(--ink)}
+.wt b{font-size:18px;font-variant-numeric:tabular-nums}
+.tw{position:relative;overflow-x:auto;border:1.5px solid var(--line);border-radius:14px;margin:14px 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:11px 14px;border-top:1px solid var(--line);vertical-align:top}
+thead th{border-top:0;font-size:13px;color:var(--mute);text-transform:uppercase;letter-spacing:.05em;white-space:nowrap;background:var(--card)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tn{font-weight:800;font-variant-numeric:tabular-nums}
+tr.focus td,tr.focus th{background:var(--hintbg)}
+.pill{display:inline-block;font-size:12px;font-weight:800;border-radius:999px;padding:1px 9px;background:var(--hint);color:var(--bg);white-space:nowrap;vertical-align:1px}
+.chip{display:inline-block;font-weight:800;font-size:13px;border:1.5px solid var(--line);border-radius:8px;padding:1px 8px;text-decoration:none;margin:2px 0}
+.chip:hover{border-color:var(--ink)}
+.dom{border-top:1px solid var(--line);padding:28px 0 8px}
+.dh{display:grid;grid-template-columns:120px minmax(0,1fr);gap:6px 22px;align-items:start}
+.dw b{display:block;font-size:44px;font-weight:800;line-height:1;letter-spacing:-.03em}.dw span{font-size:13px;color:var(--mute);font-weight:700}
+.bar{grid-column:1/-1;height:8px;background:var(--line);border-radius:5px;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 16px;border-radius:10px;border:1.5px solid var(--line);font-weight:700;text-decoration:none;white-space:nowrap}
+.btn:hover{border-color:var(--ink)}
+.btn.sm{min-height:32px;padding:0 10px;font-size:13px}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+ol.steps{margin:0;padding-left:22px}ol.steps li{margin:6px 0}
+footer{border-top:1px solid var(--line);margin:56px 0 0;padding:20px 0 40px;font-size:14px;color:var(--mute)}
+:focus-visible{outline:3px solid #3b82f6;outline-offset:2px}
+@media (max-width:560px){.dh{grid-template-columns:minmax(0,1fr)}.dw b{font-size:36px}}
+@media print{nav.toc{display:none}.btn{display:none}tr.focus td,tr.focus th{background:none}}
+</style>
+</head>
+<body>
+<header class="top wrap">
+  <p class="small mute"><a href="../../">Anthropic partner certifications prep</a> / <a href="../">CCAR-F</a> / Exam guide</p>
+  <h1>CCAR-F exam guide: format, scoring and full syllabus</h1>
+  <p class="lede">Everything the official Claude Certified Architect – Foundations exam guide (v1.1, effective November 2026) says about how the exam is built and scored, with all 30 task statements by domain. Each one shows how much practice this kit has for it.</p>
+  <div class="warn">This page summarises Anthropic's guide; it isn't the guide. Read the <a href="https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf">official PDF</a> before you book, and if anything here disagrees with it, the PDF wins. Unofficial page, not affiliated with Anthropic.</div>
+</header>
+
+<nav class="toc" aria-label="On this page"><div class="wrap">
+  <a href="#format">Format</a><a href="#scoring">Scoring</a><a href="#weights">Domain weights</a><a href="#scenarios">Scenarios</a><a href="#syllabus">Syllabus</a><a href="#retakes">Retakes</a><a href="#links">Official links</a>
+</div></nav>
+
+<main class="wrap">
+<section class="s" id="format">
+  <h2>Exam at a glance</h2>
+  <div class="facts">
+    <div><span>Exam code</span><b>CCAR-F</b><small>Guide v1.1, effective Nov 2026</small></div>
+    <div><span>Items</span><b>60</b><small>Multiple choice and multiple response. Each item says how many answers to pick</small></div>
+    <div><span>Structure</span><b>4 of 6 scenarios</b><small>Drawn at random each sitting</small></div>
+    <div><span>Time</span><b>120 minutes</b><small>About 2 minutes per item</small></div>
+    <div><span>Passing score</span><b>720</b><small>On a 100–1,000 scaled score</small></div>
+    <div><span>Delivery</span><b>Proctored</b><small>Online and/or test centre, per programme policy</small></div>
+    <div><span>Fee</span><b>US$125</b><small>Charged per attempt</small></div>
+    <div><span>Validity</span><b>12 months</b><small>From the date the credential is awarded</small></div>
+    <div><span>Results</span><b>Pass/fail + scaled score</b><small>Plus percent correct by domain</small></div>
+  </div>
+  <p class="mute small" style="margin-top:12px">The guide's ideal candidate is a solution architect with about 6+ months of hands-on experience with the Claude API, Agent SDK, Claude Code and MCP. That's a profile, not a prerequisite. The credential is offered through the Claude Partner Network, so you register with your partner organisation's email.</p>
+</section>
+
+<section class="s" id="scoring">
+  <h2>How scoring works</h2>
+  <div class="cols">
+    <div class="box"><h3>Scaled and criterion-referenced</h3><ul>
+      <li>You're measured against a fixed standard, not against other candidates.</li>
+      <li>The 720 cut score was set in a standard-setting study with subject-matter experts.</li>
+      <li>Scaling evens out small differences in difficulty between exam forms, so 720 means the same on every form.</li>
+      <li>Anthropic doesn't publish how raw scores convert to scaled scores, so <b>"720 = 72%" is not guaranteed</b>. This kit's mocks use a simple linear estimate (100 + 900 × share correct), which puts the pass mark near 69%.</li>
+    </ul></div>
+    <div class="box"><h3>What decides pass or fail</h3><ul>
+      <li>Only your <b>total scaled score</b> counts.</li>
+      <li>The per-domain percentages on the score report are <b>for information only</b>. A weak domain doesn't fail you on its own, and a strong one doesn't carry you.</li>
+      <li>A domain may get only a few items in your sitting, so a 0% or 100% there can rest on one or two questions.</li>
+      <li>Multiple-response items tell you how many answers to choose. The guide doesn't mention partial credit, so plan on needing the whole set right.</li>
+    </ul></div>
+    <div class="box"><h3>How items spread across domains</h3><ul>
+      <li>Domain weights are the <b>approximate share of scored items</b> from each domain.</li>
+      <li>On 60 items that's roughly 16 · 11 · 12 · 12 · 9 for Domains 1–5.</li>
+      <li>Your four scenarios shape the mix. A sitting heavy on CI and extraction scenarios will lean towards Domains 3–4.</li>
+      <li>Each scenario has a <b>67% chance</b> of appearing (4 of 6), so study all six.</li>
+    </ul></div>
+  </div>
+</section>
+
+<section class="s" id="weights">
+  <h2>Domain weights</h2>
+  <div class="wt"><a href="#d1"><span><b class="mute" style="font-size:14px">D1</b> Agentic Architecture &amp; Orchestration</span><b>27%</b><span class="t"><i style="width:90%"></i></span></a><a href="#d2"><span><b class="mute" style="font-size:14px">D2</b> Tool Design &amp; MCP Integration</span><b>18%</b><span class="t"><i style="width:60%"></i></span></a><a href="#d3"><span><b class="mute" style="font-size:14px">D3</b> Claude Code Configuration &amp; Workflows</span><b>20%</b><span class="t"><i style="width:66.66666666666666%"></i></span></a><a href="#d4"><span><b class="mute" style="font-size:14px">D4</b> Prompt Engineering &amp; Structured Output</span><b>20%</b><span class="t"><i style="width:66.66666666666666%"></i></span></a><a href="#d5"><span><b class="mute" style="font-size:14px">D5</b> Context Management &amp; Reliability</span><b>15%</b><span class="t"><i style="width:50%"></i></span></a></div>
+  <p class="mute small" style="margin-top:14px">The guide weights domains only. Individual task statements have no published weight, so treat every task statement in a domain as fair game.</p>
+</section>
+
+<section class="s" id="scenarios">
+  <h2>The six scenarios</h2>
+  <p class="mute">Each scenario frames a set of questions. The domain chips are the guide's "primary domains" for that scenario. Questions can still touch other domains.</p>
+  <div class="tw"><table>
+    <thead><tr><th scope="col">#</th><th scope="col">Scenario</th><th scope="col">Primary domains</th></tr></thead>
+    <tbody><tr><th scope="row">S1</th><td><b>Customer Support Resolution Agent</b><br><span class="mute small">An Agent SDK support agent with MCP tools (get_customer, lookup_order, process_refund, escalate_to_human), targeting 80%+ first-contact resolution while knowing when to escalate.</span></td><td><a href="#d1" class="chip">D1</a> <a href="#d2" class="chip">D2</a> <a href="#d5" class="chip">D5</a></td></tr><tr><th scope="row">S2</th><td><b>Code Generation with Claude Code</b><br><span class="mute small">A team using Claude Code for generation, refactoring, debugging and docs: custom slash commands, CLAUDE.md configuration, plan mode vs direct execution.</span></td><td><a href="#d3" class="chip">D3</a> <a href="#d5" class="chip">D5</a></td></tr><tr><th scope="row">S3</th><td><b>Multi-Agent Research System</b><br><span class="mute small">A coordinator delegating to search, document-analysis, synthesis and report subagents to produce cited reports.</span></td><td><a href="#d1" class="chip">D1</a> <a href="#d2" class="chip">D2</a> <a href="#d5" class="chip">D5</a></td></tr><tr><th scope="row">S4</th><td><b>Developer Productivity with Claude</b><br><span class="mute small">An Agent SDK tool for exploring unfamiliar codebases, legacy systems and boilerplate, using built-in tools and MCP servers.</span></td><td><a href="#d2" class="chip">D2</a> <a href="#d3" class="chip">D3</a> <a href="#d1" class="chip">D1</a></td></tr><tr><th scope="row">S5</th><td><b>Claude Code for Continuous Integration</b><br><span class="mute small">Claude Code in CI/CD for automated review, test generation and PR feedback, with actionable output and few false positives.</span></td><td><a href="#d3" class="chip">D3</a> <a href="#d4" class="chip">D4</a></td></tr><tr><th scope="row">S6</th><td><b>Structured Data Extraction</b><br><span class="mute small">Extracting from unstructured documents, validating with JSON schemas, handling edge cases, feeding downstream systems.</span></td><td><a href="#d4" class="chip">D4</a> <a href="#d5" class="chip">D5</a></td></tr></tbody>
+  </table></div>
+</section>
+
+<section class="s" id="syllabus">
+  <h2>Full syllabus: 5 domains, 30 task statements</h2>
+  <p class="mute">Task statement titles are quoted from the official guide. The guide also lists the knowledge and skills tested under each one, which isn't reproduced here, so read them in the <a href="https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf">PDF</a>. The counts show this kit's practice material per task: 120 flashcards, 210 exam questions across three mocks, and 100 topic-quiz questions. <span style="background:var(--hintbg);padding:0 4px;border-radius:4px">Highlighted</span> rows are the kit's focus areas, the tasks people miss most often in practice.</p>
+  
+  <section class="dom" id="d1">
+    <div class="dh">
+      <div class="dw"><b>27%</b><span>≈ 16 of 60 items</span></div>
+      <div><p class="k">Domain 1</p><h3>Agentic Architecture &amp; Orchestration</h3>
+      <p class="mute small">7 task statements · primary domain in scenarios S1, S3, S4 · kit coverage: 34 cards, 51 exam questions, 20 quiz questions</p></div>
+      <div class="bar" aria-hidden="true"><i style="width:90%"></i></div>
+    </div>
+    <div class="tw"><table>
+      <thead><tr><th scope="col">#</th><th scope="col">Task statement (official wording)</th><th scope="col" class="n">Cards</th><th scope="col" class="n">Exam Qs</th><th scope="col" class="n">Quiz Qs</th><th scope="col"><span class="vh">Study</span></th></tr></thead>
+      <tbody><tr>
+        <th scope="row"><span class="tn">1.1</span></th>
+        <td>Design and implement agentic loops for autonomous task execution</td>
+        <td class="n">4</td><td class="n">5</td><td class="n">2</td>
+        <td><a class="btn sm" href="../flashcards/#tasks=1.1" aria-label="Flashcards for task 1.1">Cards</a></td></tr><tr>
+        <th scope="row"><span class="tn">1.2</span></th>
+        <td>Orchestrate multi-agent systems with coordinator-subagent patterns</td>
+        <td class="n">3</td><td class="n">8</td><td class="n">2</td>
+        <td><a class="btn sm" href="../flashcards/#tasks=1.2" aria-label="Flashcards for task 1.2">Cards</a></td></tr><tr class="focus">
+        <th scope="row"><span class="tn">1.3</span></th>
+        <td>Configure subagent invocation, context passing, and spawning <span class="pill">Focus area</span></td>
+        <td class="n">8</td><td class="n">11</td><td class="n">4</td>
+        <td><a class="btn sm" href="../flashcards/#tasks=1.3" aria-label="Flashcards for task 1.3">Cards</a></td></tr><tr>
+        <th scope="row"><span class="tn">1.4</span></th>
+        <td>Implement multi-step workflows with enforcement and handoff patterns</td>
+        <td class="n">3</td><td class="n">7</td><td class="n">2</td>
+        <td><a class="btn sm" href="../flashcards/#tasks=1.4" aria-label="Flashcards for task 1.4">Cards</a></td></tr><tr class="focus">
+        <th scope="row"><span class="tn">1.5</span></th>
+        <td>Apply Agent SDK hooks for tool call interception and data normalization <span class="pill">Focus area</span></td>
+        <td class="n">7</td><td class="n">8</td><td class="n">4</td>
+        <td><a class="btn sm" href="../flashcards/#tasks=1.5" aria-label="Flashcards for task 1.5">Cards</a></td></tr><tr>
+        <th scope="row"><span class="tn">1.6</span></th>
+        <td>Design task decomposition strategies for complex workflows</td>
+        <td class="n">2</td><td class="n">5</td><td class="n">2</td>
+        <td><a class="btn sm" href="../flashcards/#tasks=1.6" aria-label="Flashcards for task 1.6">Cards</a></td></tr><tr class="focus">
+        <th scope="row"><span class="tn">1.7</span></th>
+        <td>Manage session state, resumption, and forking <span class="pill">Focus area</span></td>
+        <td class="n">7</td><td class="n">7</td><td class="n">4</td>
+        <td><a class="btn sm" href="../flashcards/#tasks=1.7" aria-label="Flashcards for task 1.7">Cards</a></td></tr></tbody>
+    </table></div>
+    <div class="row"><a class="btn" href="../flashcards/#tasks=1.1,1.2,1.3,1.4,1.5,1.6,1.7">Study all Domain 1 cards</a></div>
+  </section>
+  <section class="dom" id="d2">
+    <div class="dh">
+      <div class="dw"><b>18%</b><span>≈ 11 of 60 items</span></div>
+      <div><p class="k">Domain 2</p><h3>Tool Design &amp; MCP Integration</h3>
+      <p class="mute small">5 task statements · primary domain in scenarios S1, S3, S4 · kit coverage: 19 cards, 36 exam questions, 20 quiz questions</p></div>
+      <div class="bar" aria-hidden="true"><i style="width:60%"></i></div>
+    </div>
+    <div class="tw"><table>
+      <thead><tr><th scope="col">#</th><th scope="col">Task statement (official wording)</th><th scope="col" class="n">Cards</th><th scope="col" class="n">Exam Qs</th><th scope="col" class="n">Quiz Qs</th><th scope="col"><span class="vh">Study</span></th></tr></thead>
+      <tbody><tr>
+        <th scope="row"><span class="tn">2.1</span></th>
+        <td>Design effective tool interfaces with clear descriptions and boundaries</td>
+        <td class="n">3</td><td class="n">5</td><td class="n">3</td>
+        <td><a class="btn sm" href="../flashcards/#tasks=2.1" aria-label="Flashcards for task 2.1">Cards</a></td></tr><tr>
+        <th scope="row"><span class="tn">2.2</span></th>
+        <td>Implement structured error responses for MCP tools</td>
+        <td class="n">3</td><td class="n">5</td><td class="n">4</td>
+        <td><a class="btn sm" href="../flashcards/#tasks=2.2" aria-label="Flashcards for task 2.2">Cards</a></td></tr><tr>
+        <th scope="row"><span class="tn">2.3</span></th>
+        <td>Distribute tools appropriately across agents and configure tool choice</td>
+        <td class="n">3</td><td class="n">8</td><td class="n">4</td>
+        <td><a class="btn sm" href="../flashcards/#tasks=2.3" aria-label="Flashcards for task 2.3">Cards</a></td></tr><tr>
+        <th scope="row"><span class="tn">2.4</span></th>
+        <td>Integrate MCP servers into Claude Code and agent workflows</td>
+        <td class="n">5</td><td class="n">9</td><td class="n">4</td>
+        <td><a class="btn sm" href="../flashcards/#tasks=2.4" aria-label="Flashcards for task 2.4">Cards</a></td></tr><tr class="focus">
+        <th scope="row"><span class="tn">2.5</span></th>
+        <td>Select and apply built-in tools (Read, Write, Edit, Bash, Grep, Glob) effectively <span class="pill">Focus area</span></td>
+        <td class="n">5</td><td class="n">9</td><td class="n">5</td>
+        <td><a class="btn sm" href="../flashcards/#tasks=2.5" aria-label="Flashcards for task 2.5">Cards</a></td></tr></tbody>
+    </table></div>
+    <div class="row"><a class="btn" href="../flashcards/#tasks=2.1,2.2,2.3,2.4,2.5">Study all Domain 2 cards</a></div>
+  </section>
+  <section class="dom" id="d3">
+    <div class="dh">
+      <div class="dw"><b>20%</b><span>≈ 12 of 60 items</span></div>
+      <div><p class="k">Domain 3</p><h3>Claude Code Configuration &amp; Workflows</h3>
+      <p class="mute small">6 task statements · primary domain in scenarios S2, S4, S5 · kit coverage: 27 cards, 45 exam questions, 20 quiz questions</p></div>
+      <div class="bar" aria-hidden="true"><i style="width:66.66666666666666%"></i></div>
+    </div>
+    <div class="tw"><table>
+      <thead><tr><th scope="col">#</th><th scope="col">Task statement (official wording)</th><th scope="col" class="n">Cards</th><th scope="col" class="n">Exam Qs</th><th scope="col" class="n">Quiz Qs</th><th scope="col"><span class="vh">Study</span></th></tr></thead>
+      <tbody><tr>
+        <th scope="row"><span class="tn">3.1</span></th>
+        <td>Configure CLAUDE.md files with appropriate hierarchy, scoping, and modular organization</td>
+        <td class="n">4</td><td class="n">9</td><td class="n">3</td>
+        <td><a class="btn sm" href="../flashcards/#tasks=3.1" aria-label="Flashcards for task 3.1">Cards</a></td></tr><tr class="focus">
+        <th scope="row"><span class="tn">3.2</span></th>
+        <td>Create and configure custom slash commands and skills <span class="pill">Focus area</span></td>
+        <td class="n">7</td><td class="n">7</td><td class="n">4</td>
+        <td><a class="btn sm" href="../flashcards/#tasks=3.2" aria-label="Flashcards for task 3.2">Cards</a></td></tr><tr>
+        <th scope="row"><span class="tn">3.3</span></th>
+        <td>Apply path-specific rules for conditional convention loading</td>
+        <td class="n">2</td><td class="n">3</td><td class="n">2</td>
+        <td><a class="btn sm" href="../flashcards/#tasks=3.3" aria-label="Flashcards for task 3.3">Cards</a></td></tr><tr>
+        <th scope="row"><span class="tn">3.4</span></th>
+        <td>Determine when to use plan mode vs direct execution</td>
+        <td class="n">2</td><td class="n">5</td><td class="n">2</td>
+        <td><a class="btn sm" href="../flashcards/#tasks=3.4" aria-label="Flashcards for task 3.4">Cards</a></td></tr><tr class="focus">
+        <th scope="row"><span class="tn">3.5</span></th>
+        <td>Apply iterative refinement techniques for progressive improvement <span class="pill">Focus area</span></td>
+        <td class="n">5</td><td class="n">5</td><td class="n">4</td>
+        <td><a class="btn sm" href="../flashcards/#tasks=3.5" aria-label="Flashcards for task 3.5">Cards</a></td></tr><tr class="focus">
+        <th scope="row"><span class="tn">3.6</span></th>
+        <td>Integrate Claude Code into CI/CD pipelines <span class="pill">Focus area</span></td>
+        <td class="n">7</td><td class="n">16</td><td class="n">5</td>
+        <td><a class="btn sm" href="../flashcards/#tasks=3.6" aria-label="Flashcards for task 3.6">Cards</a></td></tr></tbody>
+    </table></div>
+    <div class="row"><a class="btn" href="../flashcards/#tasks=3.1,3.2,3.3,3.4,3.5,3.6">Study all Domain 3 cards</a></div>
+  </section>
+  <section class="dom" id="d4">
+    <div class="dh">
+      <div class="dw"><b>20%</b><span>≈ 12 of 60 items</span></div>
+      <div><p class="k">Domain 4</p><h3>Prompt Engineering &amp; Structured Output</h3>
+      <p class="mute small">6 task statements · primary domain in scenarios S5, S6 · kit coverage: 19 cards, 42 exam questions, 20 quiz questions</p></div>
+      <div class="bar" aria-hidden="true"><i style="width:66.66666666666666%"></i></div>
+    </div>
+    <div class="tw"><table>
+      <thead><tr><th scope="col">#</th><th scope="col">Task statement (official wording)</th><th scope="col" class="n">Cards</th><th scope="col" class="n">Exam Qs</th><th scope="col" class="n">Quiz Qs</th><th scope="col"><span class="vh">Study</span></th></tr></thead>
+      <tbody><tr>
+        <th scope="row"><span class="tn">4.1</span></th>
+        <td>Design prompts with explicit criteria to improve precision and reduce false positives</td>
+        <td class="n">2</td><td class="n">5</td><td class="n">3</td>
+        <td><a class="btn sm" href="../flashcards/#tasks=4.1" aria-label="Flashcards for task 4.1">Cards</a></td></tr><tr>
+        <th scope="row"><span class="tn">4.2</span></th>
+        <td>Apply few-shot prompting to improve output consistency and quality</td>
+        <td class="n">2</td><td class="n">3</td><td class="n">3</td>
+        <td><a class="btn sm" href="../flashcards/#tasks=4.2" aria-label="Flashcards for task 4.2">Cards</a></td></tr><tr class="focus">
+        <th scope="row"><span class="tn">4.3</span></th>
+        <td>Enforce structured output using tool use and JSON schemas <span class="pill">Focus area</span></td>
+        <td class="n">6</td><td class="n">12</td><td class="n">5</td>
+        <td><a class="btn sm" href="../flashcards/#tasks=4.3" aria-label="Flashcards for task 4.3">Cards</a></td></tr><tr>
+        <th scope="row"><span class="tn">4.4</span></th>
+        <td>Implement validation, retry, and feedback loops for extraction quality</td>
+        <td class="n">3</td><td class="n">7</td><td class="n">3</td>
+        <td><a class="btn sm" href="../flashcards/#tasks=4.4" aria-label="Flashcards for task 4.4">Cards</a></td></tr><tr>
+        <th scope="row"><span class="tn">4.5</span></th>
+        <td>Design efficient batch processing strategies</td>
+        <td class="n">4</td><td class="n">9</td><td class="n">3</td>
+        <td><a class="btn sm" href="../flashcards/#tasks=4.5" aria-label="Flashcards for task 4.5">Cards</a></td></tr><tr>
+        <th scope="row"><span class="tn">4.6</span></th>
+        <td>Design multi-instance and multi-pass review architectures</td>
+        <td class="n">2</td><td class="n">6</td><td class="n">3</td>
+        <td><a class="btn sm" href="../flashcards/#tasks=4.6" aria-label="Flashcards for task 4.6">Cards</a></td></tr></tbody>
+    </table></div>
+    <div class="row"><a class="btn" href="../flashcards/#tasks=4.1,4.2,4.3,4.4,4.5,4.6">Study all Domain 4 cards</a></div>
+  </section>
+  <section class="dom" id="d5">
+    <div class="dh">
+      <div class="dw"><b>15%</b><span>≈ 9 of 60 items</span></div>
+      <div><p class="k">Domain 5</p><h3>Context Management &amp; Reliability</h3>
+      <p class="mute small">6 task statements · primary domain in scenarios S1, S2, S3, S6 · kit coverage: 21 cards, 36 exam questions, 20 quiz questions</p></div>
+      <div class="bar" aria-hidden="true"><i style="width:50%"></i></div>
+    </div>
+    <div class="tw"><table>
+      <thead><tr><th scope="col">#</th><th scope="col">Task statement (official wording)</th><th scope="col" class="n">Cards</th><th scope="col" class="n">Exam Qs</th><th scope="col" class="n">Quiz Qs</th><th scope="col"><span class="vh">Study</span></th></tr></thead>
+      <tbody><tr>
+        <th scope="row"><span class="tn">5.1</span></th>
+        <td>Manage conversation context to preserve critical information across long interactions</td>
+        <td class="n">3</td><td class="n">7</td><td class="n">3</td>
+        <td><a class="btn sm" href="../flashcards/#tasks=5.1" aria-label="Flashcards for task 5.1">Cards</a></td></tr><tr class="focus">
+        <th scope="row"><span class="tn">5.2</span></th>
+        <td>Design effective escalation and ambiguity resolution patterns <span class="pill">Focus area</span></td>
+        <td class="n">7</td><td class="n">9</td><td class="n">5</td>
+        <td><a class="btn sm" href="../flashcards/#tasks=5.2" aria-label="Flashcards for task 5.2">Cards</a></td></tr><tr>
+        <th scope="row"><span class="tn">5.3</span></th>
+        <td>Implement error propagation strategies across multi-agent systems</td>
+        <td class="n">2</td><td class="n">2</td><td class="n">2</td>
+        <td><a class="btn sm" href="../flashcards/#tasks=5.3" aria-label="Flashcards for task 5.3">Cards</a></td></tr><tr>
+        <th scope="row"><span class="tn">5.4</span></th>
+        <td>Manage context effectively in large codebase exploration</td>
+        <td class="n">2</td><td class="n">5</td><td class="n">3</td>
+        <td><a class="btn sm" href="../flashcards/#tasks=5.4" aria-label="Flashcards for task 5.4">Cards</a></td></tr><tr class="focus">
+        <th scope="row"><span class="tn">5.5</span></th>
+        <td>Design human review workflows and confidence calibration <span class="pill">Focus area</span></td>
+        <td class="n">5</td><td class="n">8</td><td class="n">5</td>
+        <td><a class="btn sm" href="../flashcards/#tasks=5.5" aria-label="Flashcards for task 5.5">Cards</a></td></tr><tr>
+        <th scope="row"><span class="tn">5.6</span></th>
+        <td>Preserve information provenance and handle uncertainty in multi-source synthesis</td>
+        <td class="n">2</td><td class="n">5</td><td class="n">2</td>
+        <td><a class="btn sm" href="../flashcards/#tasks=5.6" aria-label="Flashcards for task 5.6">Cards</a></td></tr></tbody>
+    </table></div>
+    <div class="row"><a class="btn" href="../flashcards/#tasks=5.1,5.2,5.3,5.4,5.5,5.6">Study all Domain 5 cards</a></div>
+  </section>
+</section>
+
+<section class="s" id="retakes">
+  <h2>Retake policy</h2>
+  <div class="cols">
+    <div class="box"><h3>Waiting periods</h3><ol class="steps">
+      <li>After a 1st failed attempt: <b>14 days</b></li>
+      <li>After a 2nd: <b>30 days</b></li>
+      <li>After a 3rd: <b>90 days</b></li>
+    </ol></div>
+    <div class="box"><h3>Limits</h3><ul>
+      <li>No more than <b>4 attempts</b> in a rolling 12-month period.</li>
+      <li>Limits apply per exam.</li>
+      <li>The full fee applies to <b>every</b> attempt.</li>
+    </ul></div>
+  </div>
+</section>
+
+<section class="s" id="links">
+  <h2>Official links and next steps</h2>
+  <div class="cols">
+    <div class="box"><h3>From Anthropic</h3><ul>
+      <li><a href="https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf">CCAR-F exam guide (PDF, v1.1)</a></li>
+      <li><a href="https://anthropic-partners.skilljar.com/claude-certified-architect-foundations-certification">CCAR-F certification page</a></li>
+      <li><a href="https://anthropic-partners.skilljar.com/page/faq-certifications">Certification FAQ</a></li>
+      <li><a href="https://anthropic.skilljar.com">Anthropic Academy (free courses)</a></li>
+    </ul></div>
+    <div class="box"><h3>In this kit</h3><ul>
+      <li><a href="../diagnostic/">Diagnostic</a>: one question per task statement</li>
+      <li><a href="../flashcards/">Flashcards and topic quizzes</a></li>
+      <li><a href="../exam-1/">Exam 1</a> · <a href="../exam-2/">Exam 2</a> · <a href="../exam-3/">Exam 3</a></li>
+      <li><a href="https://github.com/moatas19m/anthropic-partner-certifications-prep/blob/main/ccar-f/docs/exam-vs-current-docs.md">Where the guide and today's docs disagree</a></li>
+    </ul></div>
+  </div>
+</section>
+
+<footer>Summarised from the CCAR-F exam guide v1.1 (checked December 2026). Guide v1.1 kept v1.0's domains, weights, scenarios and task statements unchanged, and CCAR-F was not part of the 7 December 2026 content update. Unofficial and not affiliated with Anthropic: see the <a href="https://github.com/moatas19m/anthropic-partner-certifications-prep/blob/main/DISCLAIMER.md">disclaimer</a>. Spotted a mistake? <a href="https://github.com/moatas19m/anthropic-partner-certifications-prep/issues">Open an issue</a>.</footer>
+</main>
+</body>
+</html>
